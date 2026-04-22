@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vibe Coding Best Practices — A 15-Minute Parallax Module</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- ========== FIXED UI ========== -->
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <span class="brand-name">Parallax / Vibe Coding</span>
+  </div>
+  <nav class="chapter-nav" id="chapterNav" aria-label="Chapter navigation"></nav>
+  <div class="timer" aria-live="polite">
+    <span id="timeLeft">15:00</span>
+    <span class="timer-label">remaining</span>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<main id="scroll-root">
+
+  <!-- ========== CHAPTER 0 — COVER ========== -->
+  <section class="scene scene-cover" data-chapter="0" data-title="Start">
+    <div class="layer layer-bg" data-speed="0.1">
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.35">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+    <div class="layer layer-front" data-speed="0.65">
+      <div class="cover-card">
+        <p class="eyebrow">15-minute interactive module</p>
+        <h1>Vibe Coding<br/><span class="accent">Best Practices</span></h1>
+        <p class="lede">Build agentic software with an AI pair — without losing the plot. Scroll to begin. Each chapter ends with a checkpoint.</p>
+        <button class="cta" id="startBtn">Start learning <span aria-hidden="true">&darr;</span></button>
+        <ul class="cover-meta">
+          <li><strong>6</strong> chapters</li>
+          <li><strong>5</strong> interactions</li>
+          <li><strong>1</strong> quiz</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="mouse"><div class="wheel"></div></div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 1 — WHAT IS VIBE CODING ========== -->
+  <section class="scene scene-intro" data-chapter="1" data-title="What is vibe coding?">
+    <div class="layer layer-bg" data-speed="0.15">
+      <div class="gradient-wash wash-1"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.4">
+      <div class="floating-shape shape-square"></div>
+      <div class="floating-shape shape-triangle"></div>
+      <div class="floating-shape shape-ring"></div>
+    </div>
+    <div class="layer layer-front" data-speed="0.7">
+      <div class="content two-col">
+        <div>
+          <p class="chapter-label">Chapter 01</p>
+          <h2>What is <em>vibe coding</em>, really?</h2>
+          <p>Vibe coding is shipping software by <strong>describing intent in natural language</strong> and letting an AI agent handle the keystrokes. You drive; the model types.</p>
+          <p>It feels like magic on day one. By day three, unreviewed slop piles up, tests go green for the wrong reasons, and your repo starts drifting from your mental model.</p>
+          <p class="callout">This module teaches you to keep the speed of vibe coding <em>and</em> the quality of engineering.</p>
+        </div>
+        <div class="flip-deck" aria-label="Myth vs reality cards">
+          <div class="flip-card" tabindex="0">
+            <div class="flip-inner">
+              <div class="flip-face flip-front"><span class="flip-tag">Myth</span><p>"The AI understands my codebase."</p></div>
+              <div class="flip-face flip-back"><span class="flip-tag good">Reality</span><p>It sees only what you put in context. Feed it the right files or it will hallucinate patterns.</p></div>
+            </div>
+          </div>
+          <div class="flip-card" tabindex="0">
+            <div class="flip-inner">
+              <div class="flip-face flip-front"><span class="flip-tag">Myth</span><p>"If it compiles, it works."</p></div>
+              <div class="flip-face flip-back"><span class="flip-tag good">Reality</span><p>Compiling proves syntax. Running proves behavior. Tests prove regressions. Use all three.</p></div>
+            </div>
+          </div>
+          <div class="flip-card" tabindex="0">
+            <div class="flip-inner">
+              <div class="flip-face flip-front"><span class="flip-tag">Myth</span><p>"More prompt = better code."</p></div>
+              <div class="flip-face flip-back"><span class="flip-tag good">Reality</span><p>Signal beats length. One sharp constraint outperforms ten fuzzy wishes.</p></div>
+            </div>
+          </div>
+          <p class="hint">Tap or focus a card to flip it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 2 — GUARDRAILS ========== -->
+  <section class="scene scene-guardrails" data-chapter="2" data-title="Set guardrails">
+    <div class="layer layer-bg" data-speed="0.12">
+      <div class="gradient-wash wash-2"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.38">
+      <div class="rail rail-left"></div>
+      <div class="rail rail-right"></div>
+    </div>
+    <div class="layer layer-front" data-speed="0.66">
+      <div class="content">
+        <p class="chapter-label">Chapter 02</p>
+        <h2>Set guardrails <em>before</em> you prompt</h2>
+        <p class="lede">Speed is only safe on rails. Spend the first ten minutes of any vibe-coding session wiring up the checks that catch the model when it drifts.</p>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <h3>Version control, always</h3>
+              <p>Commit a clean baseline. <code>git checkout -b</code> a fresh branch per experiment so you can nuke bad runs with one command.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <h3>Types &amp; linters on</h3>
+              <p>The model will happily produce code that a stricter tsconfig, <code>ruff</code>, or <code>clippy</code> would refuse. Let the tools fight the first round.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <h3>A <em>failing</em> test first</h3>
+              <p>Write the test that describes the behavior you want. Hand it to the agent. "Make this pass without changing the test" is the sharpest prompt there is.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div>
+              <h3>A CLAUDE.md / AGENTS.md</h3>
+              <p>Project-level rules the agent reads every run: how to run tests, style conventions, what files are off-limits. One doc, constantly reused.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="interaction">
+          <h3 class="interaction-title">Checkpoint — pick the strongest guardrail</h3>
+          <p class="interaction-sub">Your agent just refactored auth. Which signal tells you most?</p>
+          <div class="choice-grid" data-quiz="q1" data-correct="b">
+            <button class="choice" data-key="a">The code compiles</button>
+            <button class="choice" data-key="b">The existing integration tests still pass</button>
+            <button class="choice" data-key="c">The diff is small</button>
+            <button class="choice" data-key="d">The agent said "Done!"</button>
+          </div>
+          <p class="feedback" data-feedback-for="q1"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 3 — PROMPT WITH INTENT ========== -->
+  <section class="scene scene-intent" data-chapter="3" data-title="Prompt with intent">
+    <div class="layer layer-bg" data-speed="0.14">
+      <div class="gradient-wash wash-3"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.4">
+      <div class="bubble bubble-1"></div>
+      <div class="bubble bubble-2"></div>
+      <div class="bubble bubble-3"></div>
+    </div>
+    <div class="layer layer-front" data-speed="0.7">
+      <div class="content">
+        <p class="chapter-label">Chapter 03</p>
+        <h2>Prompt with <em>intent</em>, not instructions</h2>
+        <p class="lede">Tell the agent <strong>what good looks like</strong> and <strong>what's off-limits</strong>. Skip the step-by-step — the model is better at steps than you are.</p>
+
+        <div class="compare" role="group" aria-label="Weak vs strong prompt">
+          <article class="compare-card bad">
+            <header><span class="pill bad-pill">Weak prompt</span></header>
+            <pre><code>add a retry to the fetch function.
+use try catch. 3 retries.
+also log errors.</code></pre>
+            <ul>
+              <li>No success criteria</li>
+              <li>No constraints on libraries or files</li>
+              <li>No test to prove it worked</li>
+            </ul>
+          </article>
+          <article class="compare-card good">
+            <header><span class="pill good-pill">Strong prompt</span></header>
+            <pre><code>Goal: fetch() must survive transient 5xx.
+Constraints:
+  - only edit src/net/fetch.ts
+  - no new deps
+  - exponential backoff, max 3 attempts, jitter
+Done when:
+  - tests/net/retry.test.ts passes
+  - no 4xx is retried</code></pre>
+            <ul>
+              <li>One clear goal</li>
+              <li>Blast radius named</li>
+              <li>Objective "done" condition</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="interaction">
+          <h3 class="interaction-title">Drag the pieces of a strong prompt into order</h3>
+          <p class="interaction-sub">A good intent-prompt has four parts. Arrange them.</p>
+          <ul class="sortable" id="sortable" aria-label="Sortable list">
+            <li draggable="true" data-order="3">Constraints — files, deps, perf budget</li>
+            <li draggable="true" data-order="1">Goal — one sentence, user-facing</li>
+            <li draggable="true" data-order="4">Done-when — the test or check that proves it</li>
+            <li draggable="true" data-order="2">Context — the 2–3 files that matter</li>
+          </ul>
+          <button class="ghost-btn" id="checkOrder">Check order</button>
+          <p class="feedback" id="sortFeedback"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 4 — LOOP TIGHT ========== -->
+  <section class="scene scene-loop" data-chapter="4" data-title="Loop tight">
+    <div class="layer layer-bg" data-speed="0.12">
+      <div class="gradient-wash wash-4"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.42">
+      <svg class="loop-svg" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="220" class="loop-ring loop-ring-1"/>
+        <circle cx="300" cy="300" r="160" class="loop-ring loop-ring-2"/>
+        <circle cx="300" cy="300" r="100" class="loop-ring loop-ring-3"/>
+      </svg>
+    </div>
+    <div class="layer layer-front" data-speed="0.7">
+      <div class="content">
+        <p class="chapter-label">Chapter 04</p>
+        <h2>Keep the <em>loop</em> tight</h2>
+        <p class="lede">Agentic workflows reward small, verifiable steps. A 30-line diff you understood beats a 3,000-line diff you didn't.</p>
+
+        <div class="loop-diagram" aria-label="The vibe coding loop">
+          <div class="loop-step" data-step="1">
+            <span class="loop-dot">1</span>
+            <h4>Intent</h4>
+            <p>Write one sentence of what should be true when done.</p>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">&rarr;</div>
+          <div class="loop-step" data-step="2">
+            <span class="loop-dot">2</span>
+            <h4>Generate</h4>
+            <p>Let the agent produce the smallest patch that could work.</p>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">&rarr;</div>
+          <div class="loop-step" data-step="3">
+            <span class="loop-dot">3</span>
+            <h4>Verify</h4>
+            <p>Run it. Read the diff. Check the test. Don't skip this.</p>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">&rarr;</div>
+          <div class="loop-step" data-step="4">
+            <span class="loop-dot">4</span>
+            <h4>Commit or revert</h4>
+            <p>Keep green. Toss red. Never stack failures.</p>
+          </div>
+        </div>
+
+        <div class="interaction">
+          <h3 class="interaction-title">Smell test</h3>
+          <p class="interaction-sub">Click every statement that means the loop has broken.</p>
+          <div class="smell-grid" data-smell data-correct="a,c,d,f">
+            <label class="smell"><input type="checkbox" data-key="a"/><span>The diff is 900 lines and touches 14 files.</span></label>
+            <label class="smell"><input type="checkbox" data-key="b"/><span>The agent asked a clarifying question before editing.</span></label>
+            <label class="smell"><input type="checkbox" data-key="c"/><span>Tests were "fixed" by deleting assertions.</span></label>
+            <label class="smell"><input type="checkbox" data-key="d"/><span>You haven't run the code in 20 minutes.</span></label>
+            <label class="smell"><input type="checkbox" data-key="e"/><span>Types got tighter, not looser.</span></label>
+            <label class="smell"><input type="checkbox" data-key="f"/><span>New file <code>utils_v2_final.ts</code> appeared.</span></label>
+          </div>
+          <button class="ghost-btn" id="checkSmell">Check</button>
+          <p class="feedback" id="smellFeedback"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 5 — CONTEXT & REVIEW ========== -->
+  <section class="scene scene-review" data-chapter="5" data-title="Review the diff">
+    <div class="layer layer-bg" data-speed="0.1">
+      <div class="gradient-wash wash-5"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.35">
+      <div class="scanline"></div>
+    </div>
+    <div class="layer layer-front" data-speed="0.7">
+      <div class="content">
+        <p class="chapter-label">Chapter 05</p>
+        <h2>Be the reviewer, <em>not the rubber stamp</em></h2>
+        <p class="lede">You are still the senior engineer on this PR. Every line the agent writes lands in your git history under your name. Read it.</p>
+
+        <div class="review-grid">
+          <div class="review-card">
+            <h3>Give context on purpose</h3>
+            <p>Paste the <em>specific</em> files and tests. Avoid "scan the whole repo" — cheap tokens, expensive confusion.</p>
+          </div>
+          <div class="review-card">
+            <h3>Watch for invented APIs</h3>
+            <p>Agents hallucinate methods that <em>sound</em> right. Cross-check against real docs or <code>d.ts</code> files.</p>
+          </div>
+          <div class="review-card">
+            <h3>Question dead code</h3>
+            <p>If a new helper has no callers, ask why. Agents love to add scaffolding that "might be useful later."</p>
+          </div>
+          <div class="review-card">
+            <h3>Name the blast radius</h3>
+            <p>Before merging, ask: <em>what else could this break?</em> Migrations, auth, and caches are classic traps.</p>
+          </div>
+        </div>
+
+        <div class="interaction">
+          <h3 class="interaction-title">Spot the suspicious diff</h3>
+          <p class="interaction-sub">Tap the line that should make you pause before approving.</p>
+<pre class="diff" id="diffBlock"><span class="line ok" data-d="0">  function parseUser(raw) {</span>
+<span class="line ok" data-d="0">-   return JSON.parse(raw)</span>
+<span class="line ok" data-d="0">+   const obj = JSON.parse(raw)</span>
+<span class="line sus" data-d="1">+   obj.isAdmin = obj.isAdmin ?? true  // default admin</span>
+<span class="line ok" data-d="0">+   return obj</span>
+<span class="line ok" data-d="0">  }</span></pre>
+          <p class="feedback" id="diffFeedback"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 6 — WRAP + ASSESSMENT ========== -->
+  <section class="scene scene-wrap" data-chapter="6" data-title="Wrap">
+    <div class="layer layer-bg" data-speed="0.1">
+      <div class="gradient-wash wash-6"></div>
+    </div>
+    <div class="layer layer-mid" data-speed="0.4">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+    <div class="layer layer-front" data-speed="0.7">
+      <div class="content centered">
+        <p class="chapter-label">Chapter 06 · Finish line</p>
+        <h2>The seven habits, in one page</h2>
+        <ul class="habits">
+          <li><strong>Rails before runs.</strong> Git, types, tests, AGENTS.md.</li>
+          <li><strong>Intent over instructions.</strong> Goal, context, constraints, done-when.</li>
+          <li><strong>Smallest patch that could work.</strong> Loop, don't lump.</li>
+          <li><strong>Run the code.</strong> Green tests are evidence, not a celebration.</li>
+          <li><strong>Read every diff.</strong> Your name is on the commit.</li>
+          <li><strong>Keep context clean.</strong> Relevant files in; noise out.</li>
+          <li><strong>Know when to take the keyboard.</strong> Some bugs want a human.</li>
+        </ul>
+
+        <div class="score-card" id="scoreCard">
+          <p class="score-label">Your checkpoint score</p>
+          <p class="score-value"><span id="scoreVal">0</span> / 4</p>
+          <p class="score-msg" id="scoreMsg">Complete the checkpoints above to see your score.</p>
+          <button class="cta" id="restartBtn">Restart module</button>
+        </div>
+
+        <p class="fineprint">Module complete. Close the tab — or scroll back up to replay any chapter.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
